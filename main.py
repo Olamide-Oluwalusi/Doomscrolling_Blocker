@@ -5,6 +5,9 @@ import time
 import threading
 import subprocess
 import os
+# TODO: adapt for other OS
+import winsound # Built-in to Windows;
+
 
 class DoomscrollDetector:
     def __init__(self):
@@ -15,6 +18,10 @@ class DoomscrollDetector:
             self.detector = dlib.get_frontal_face_detector()
             # Download from: http://dlib.net/files/shape_predictor_68_face_landmarks.dat.bz2
             self.predictor = dlib.shape_predictor("shape_predictor_68_face_landmarks.dat")
+            # base_path = os.path.dirname(__file__)
+            # print(f"base path: {base_path}")
+            # predictor_path = os.path.join(base_path, "shape_predictor_68_face_landmarks.dat")
+            # self.predictor = dlib.shape_predictor(predictor_path)
             print("Using dlib for face tracking")
         except:
             # Fallback to OpenCV Haar Cascades
@@ -286,6 +293,10 @@ class DoomscrollDetector:
 
             if is_doomscrolling:
                 self.show_roast(frame)
+
+                # Quick beep before rickrolling, hopefully you sit up earlier 😛
+                winsound.Beep(1000, 200)
+
                 # Play rickroll when doomscrolling
                 self.play_rickroll()
             elif is_normal:
@@ -301,9 +312,10 @@ class DoomscrollDetector:
 
             # Display frame
             cv2.imshow('Doomscrolling Blocker', frame)
-
+            key = cv2.waitKey(1) & 0xFF
             # Exit on 'q'
             if cv2.waitKey(5) & 0xFF == ord('q'):
+            # if key == ord('q'):
                 break
 
         # Cleanup
@@ -314,4 +326,9 @@ class DoomscrollDetector:
 
 if __name__ == '__main__':
     detector = DoomscrollDetector()
-    detector.run()
+    try:
+        detector.run()
+    except KeyboardInterrupt:
+        print("\nStopping via terminal")
+        detector.stop_rickroll()
+        cv2.destroyAllWindows()
