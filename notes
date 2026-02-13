@@ -1,0 +1,18 @@
+I: constantly picking cv2 instead of dlib
+E: didn't install shape_predictor_68_face_landmarks.dat
+--
+I: constantly picking cv2 instead of dlib
+F1: tried using path.dirname incase it's searching for shape_predictor in home path
+N: dlib is not a pure python
+E: python -c "import dlib", ModuleNotFoundError: No module named 'dlib'.
+F1: pip install dlib; cmake is not installed on your system!
+F2: download cmake(windows - cmake.org); ERROR: Failed building wheel for dlib
+F3.0: pip install dlib-bin; now using dlib for face tracking
+F3.1: download visual studio build tools; didn't do this
+=================
+cv2 not working; not outlining face
+
+============
+sound trigger
+AI roasts
+q to quit not working
